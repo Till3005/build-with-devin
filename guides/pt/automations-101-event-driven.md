@@ -135,6 +135,9 @@ O caminho *Create with Devin* de ponta a ponta: descrever uma varredura semanal 
 - **Secrets podem ser dependências de automações.** Antes de apagar um secret da organização, a página Secrets lista as automações cujos Preflight checks o usam. Rotacione ou religue esses checks primeiro; apagar o secret antes transforma uma limpeza de configuração em incidente.
 - **Preflight é um portão de custo, não uma prova de correção.** Use-o para descartar eventos irrelevantes barato, mas mantenha ações destrutivas atrás de revisão explícita mesmo quando o preflight passar.
 
+- **Automações criadas por Bots precisam de política.** Desde 24/11, as configurações de Automations de um Bot incluem **Auto-approve automations**; admins enterprise também podem exigir aprovação humana antes que qualquer Bot salve as próprias automations em Trigger policies. Mantenha auto-approve desligado para Bots que tocam produção, gastam agressivamente ou ampliam a própria superfície de triggers.
+- **Compartilhe a visão filtrada exata.** Desde 24/11, filtros da lista de Automations ficam salvos na URL, e o menu de botão direito pode habilitar ou desabilitar uma automação ou reminder. Use links filtrados em revisões de operações para que todos abram a mesma fila.
+
 ## Checklist de verificação
 
 - [ ] Dispare o trigger manualmente uma vez (comente `/devin test`, ou faça push de um commit que falha) e veja uma sessão iniciar com o payload do evento
