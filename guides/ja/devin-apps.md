@@ -16,6 +16,8 @@ Devin App は Devin のクラウドマシン上に直接ホストされる、実
 
 ブラウザプレビューを生成したセッション内で「publish this as an App」と言うこともできる。
 
+11 月 24–27 日以降、Apps ページは運用カタログでもある。今週の traffic 順の serving Apps が最初に表示され、**Pinned**・**Popular**・**Your apps**・**In org**・**All apps** の順序付きバケットに整理される。**Engineering pulse** テンプレートは review 待ち PR、review/merge 時間、最近の merge、failing CI の dashboard を作る。engineering-operations App の最速の公式出発点として使う。
+
 ## 更新ループ
 
 - App ページの **Edit in session** → 変更を記述 → Devin が同じ URL に新バージョンを構築。すべての更新はバージョン管理されたデプロイ；新バージョンが起動に失敗しても前バージョンが提供を続ける
