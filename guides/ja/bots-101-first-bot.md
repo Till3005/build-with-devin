@@ -95,7 +95,7 @@ Bot が何かを報告したら **Needs you**（チャット上部）を開く�
 - **Instructions**（Settings → General）：あなたの恒常ルール——Bot が起動する全セッションの開始時に読まれる。恒久的な方針はチャットではなくここに。
 - **Memory**（Settings → Memory）：Bot が自分で書くファイル——好み、修正、プロジェクトの事実。記憶を変えたければチャットで伝えるだけ（「覚えておいて：デプロイは Cloud Run。ベア VM は絶対ダメ」）。Bot を使える全員がメモリを読める——共有 Bot のメモリは共有情報として扱う。
 
-個人 memory と Bot memory は別の層である。個人 memory は各 organization 内であなた専用であり、Bot memory は Bot に属し、その Bot を使える全員に見える。Devin は個人 memory を Git-backed memory drive 内の Markdown note として保存し、ほぼ毎日動く **Dreaming** セッションが古い重複 note を整理する。automation から起動した session は個人 memory を読み書きしないが、Bot session は Bot 自身の memory を使う。個人 memory と Dreaming は **Customize → Memory** で無効化でき、organization / enterprise の管理者は設定で memory の利用可否を固定できる。
+個人 memory と Bot memory は別の層である。個人 memory は各 organization 内であなた専用であり、Bot memory は Bot に属し、その Bot を使える全員に見える。Devin は個人 memory を Git-backed memory drive 内の Markdown note として保存し、ほぼ毎日動く **Dreaming** セッションが古い重複 note を整理する。automation から起動した session は個人 memory を読み書きしないが、Bot session は Bot 自身の memory を使う。11 月 27 日以降、Bot の夜間 memory refinement は personal-memory 用ではなく Bot memory 専用に書かれた rules を使う。個人 memory と Dreaming は **Customize → Memory** で無効化でき、organization / enterprise の管理者は設定で memory の利用可否を固定できる。
 
 スケールするパターン：Bot を一度修正し、それをメモリに書かせる。以後の全セッションがそれを継承する。Cognition はこのループで週 2,000 件以上の PR をマージしている。
 
@@ -111,7 +111,7 @@ Bot が何かを報告したら **Needs you**（チャット上部）を開く�
 
 - **Slack：** Bot 専用の Slack アプリを与えれば、チームが @メンションや DM を送れる（Settings → Slack）。報告されているすべてのチーム導入がこの形——Bot がチャンネル内の名前付きのチームメイトになる。
 - **iMessage：** スマホから Bot にテキストを送る。
-- **Web：** サイドバーの Bots セクションに、自分の Bot と共有された Bot が並ぶ。
+- **Web：** 11 月 27 日以降、Bots サイドバーには Compact view と **Pinned** / **Your bots** セクションがあり、All Bots ページは command palette からも開ける。
 
 ## ステップ 6 — スケジュールとモード
 
