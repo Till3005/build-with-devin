@@ -95,7 +95,7 @@ Você pode responder com suas próprias palavras, adiar ou descartar qualquer it
 - **Instructions** (Settings → General): suas regras permanentes — lidas no início de cada sessão que o Bot roda. Coloque política duradoura aqui, não no chat.
 - **Memory** (Settings → Memory): arquivos que o próprio Bot escreve — preferências, correções, fatos do projeto. Para mudar o que ele lembra, basta dizer no chat ("remember: we deploy via Cloud Run, never bare VMs"). Todo mundo que pode usar o Bot pode ler sua memória — trate a memória de um Bot compartilhado como compartilhada.
 
-Memória pessoal e memória de Bot são camadas diferentes. Sua memória pessoal é privada dentro de cada organização; a memória do Bot pertence ao Bot e fica visível para todos que podem usá-lo. Devin guarda a memória pessoal como notas Markdown em um memory drive versionado em Git, e uma sessão **Dreaming** aproximadamente diária consolida notas velhas ou sobrepostas. Sessões iniciadas por automações não leem nem escrevem sua memória pessoal; sessões de Bot ainda usam a memória do próprio Bot. Você pode desligar memória pessoal ou Dreaming em **Customize → Memory**, enquanto admins de organização e enterprise podem travar a disponibilidade nas configurações.
+Memória pessoal e memória de Bot são camadas diferentes. Sua memória pessoal é privada dentro de cada organização; a memória do Bot pertence ao Bot e fica visível para todos que podem usá-lo. Devin guarda a memória pessoal como notas Markdown em um memory drive versionado em Git, e uma sessão **Dreaming** aproximadamente diária consolida notas velhas ou sobrepostas. Sessões iniciadas por automações não leem nem escrevem sua memória pessoal; sessões de Bot ainda usam a memória do próprio Bot. Desde 27/11, o refinamento noturno de memória de um Bot usa regras escritas especificamente para memória de Bot, não regras de memória pessoal. Você pode desligar memória pessoal ou Dreaming em **Customize → Memory**, enquanto admins de organização e enterprise podem travar a disponibilidade nas configurações.
 
 O padrão que escala: corrija o Bot uma vez, deixe-o gravar a correção na memória, e toda sessão futura a herda. A Cognition mergeia mais de 2.000 PRs/semana nesse loop.
 
@@ -111,7 +111,7 @@ Duas coisas que os posts de lançamento pulam e a documentação explicita:
 
 - **Slack:** dê ao Bot seu próprio app Slack para que sua equipe possa @-mencionar ou mandar DM (Settings → Slack). Toda implantação de equipe reportada roda assim — o Bot vira um colega nomeado num canal.
 - **iMessage:** mande mensagem ao Bot do seu celular.
-- **Web:** a seção Bots da sidebar lista os seus e os compartilhados com você.
+- **Web:** desde 27/11, a sidebar Bots tem uma Compact view com seções **Pinned** e **Your bots**; a página All Bots também pode ser aberta pela command palette.
 
 ## Passo 6 — Agendamentos e modos
 

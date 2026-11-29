@@ -95,7 +95,7 @@ Bot 标记事项时打开 **Needs you**（聊天顶部）：
 - **Instructions**（Settings → General）：你的常驻规则——Bot 跑的每个会话启动时都会读。持久策略放这里，不放聊天。
 - **Memory**（Settings → Memory）：Bot 自己写的文件——偏好、纠正、项目事实。要改它的记忆，直接在聊天里说（"remember: we deploy via Cloud Run, never bare VMs"）。能用这个 Bot 的人都能读它的记忆——共享 Bot 的记忆按共享对待。
 
-个人 memory 和 Bot memory 是两层。你的个人 memory 在每个组织内只属于你；Bot memory 属于 Bot，能用这个 Bot 的人都能看到。Devin 把个人 memory 存成 Git-backed memory drive 里的 Markdown notes，并由大约每天一次的 **Dreaming** 会话合并陈旧或重叠条目。由 automation 启动的 session 不读写你的个人 memory；Bot session 仍会使用 Bot 自己的 memory。你可以在 **Customize → Memory** 关闭个人 memory 或 Dreaming；组织和 enterprise 管理员也能在设置里锁定 memory 可用性。
+个人 memory 和 Bot memory 是两层。你的个人 memory 在每个组织内只属于你；Bot memory 属于 Bot，能用这个 Bot 的人都能看到。Devin 把个人 memory 存成 Git-backed memory drive 里的 Markdown notes，并由大约每天一次的 **Dreaming** 会话合并陈旧或重叠条目。由 automation 启动的 session 不读写你的个人 memory；Bot session 仍会使用 Bot 自己的 memory。自 11 月 27 日起，Bot 的夜间 memory refinement 使用专门为 Bot memory 写的规则，而不是个人 memory 规则。你可以在 **Customize → Memory** 关闭个人 memory 或 Dreaming；组织和 enterprise 管理员也能在设置里锁定 memory 可用性。
 
 可扩展的模式：纠正 Bot 一次，让它把纠正写进记忆，之后每个会话都继承。Cognition 就靠这个循环每周合并 2,000+ PR。
 
@@ -111,7 +111,7 @@ Bot 标记事项时打开 **Needs you**（聊天顶部）：
 
 - **Slack：** 给 Bot 配自己的 Slack app，团队就能 @ 或私信它（Settings → Slack）。所有公开的团队部署都这么跑——Bot 变成频道里一个有名有姓的队友。
 - **iMessage：** 手机上直接给 Bot 发短信。
-- **Web：** 侧栏 Bots 区列出你的和共享给你的。
+- **Web：** 自 11 月 27 日起，Bots 侧栏提供 Compact view，并有 **Pinned** 与 **Your bots** 分区；All Bots 页面也可从命令面板打开。
 
 ## 第 6 步 — 排程与模式
 
