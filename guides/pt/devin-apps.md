@@ -16,6 +16,8 @@ Uma Devin App é uma aplicação web ao vivo e privada hospedada diretamente na 
 
 Você também pode dizer "publish this as an App" dentro de qualquer sessão que produziu um browser preview.
 
+Desde 24–27/11, a página Apps também é um catálogo operacional: abre em Apps servindo, ordenadas pelo tráfego da semana, e organiza buckets ordenados de **Pinned**, **Popular**, **Your apps**, **In org** e **All apps**. O template **Engineering pulse** cria um dashboard de PRs esperando review, tempos de review/merge, merges recentes e CI falhando; use-o como o ponto de partida oficial mais rápido para uma App de operações de engenharia.
+
 ## Loop de atualização
 
 - **Edit in session** na página da App → descreva a mudança → o Devin constrói uma nova versão na mesma URL. Toda atualização é um deployment versionado; se uma versão nova falhar ao iniciar, a anterior continua servindo.
