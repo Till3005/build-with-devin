@@ -16,9 +16,12 @@ Devin App 是一个直接托管在 Devin 云机器上的私密 web 应用。你�
 
 也可以在任何一个产出了浏览器预览的会话里说 "publish this as an App"。
 
+自 11 月 24–27 日起，Apps 页面也是一个运营目录：默认打开按本周流量排序的可服务 Apps，并按 **Pinned**、**Popular**、**Your apps**、**In org**、**All apps** 分桶。**Engineering pulse** 模板会生成一个 dashboard，展示待 review 的 PR、review/merge 时间、最近合并和 failing CI；做工程运营类 App 时，它是最快的官方起点。
+
 ## 更新循环
 
 - App 页面上 **Edit in session** → 描述改动 → Devin 在同一个 URL 构建新版本。每次更新都是一次带版本的部署；新版本启动失败时旧版本继续服务。
+- 自 11 月 25 日起，Apps 会出现在网页版左栏；Browser 标签页的 element picker 让你直接指向视觉元素，而不是用文字描述它。
 - **Automation 保鲜：** 接一个 automation（第 6 篇）按定时或分支变更重新部署——"每天早上拉新数据的仪表盘"是最典型的用法。
 
 ## 运行机制（要点）

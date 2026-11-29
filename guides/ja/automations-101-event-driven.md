@@ -94,6 +94,8 @@ Automations ページ右上の **Create automation** ドロップダウンに 4 
 - GitHub トリガーは特定リポジトリを指名する必要がある
 - 多数運用するなら **Terraform provider** で宣言的管理
 - v3 のセッション作成 API は `memory_enabled: false` を受け付ける——起動されたセッション（とその子セッション）はメモリ無効で動く。実行間に学習コンテキストを持ち越したくない automation 向け
+- 11 月 26 日以降、dispatch ステータス通知は v3 API の `notifications.slack` で Slack チャンネルへ投稿できるようになった。フリートの可視性には使うが、作業結果そのものの代替にはしない
+- 11 月 25 日以降、mention または assignment で起動した Jira Rovo セッションは、設定済みの Jira playbooks を適用し、work item の添付ファイルも受け取るようになった。label マクロは playbook に残し、添付ファイルに証拠を持たせる
 
 ## 実録ウォークスルー — automation を実際に作成・発火・検証、Devin Desktop v3.14（Pro プラン）で収録
 
@@ -127,6 +129,15 @@ Automations ページ右上の **Create automation** ドロップダウンに 4 
 ![8. 検証された出力 — 今週の 103 コミットを分類した本物の changelog、artifact として配信](https://till3005.github.io/built-with-devin/assets/guides/automations-101-event-driven/step8-report.webp)
 *8. 検証された出力 — 今週の 103 コミットを分類した本物の changelog、artifact として配信*
 
+## 安全に運用する
+
+- **スケジュールを信用する前に手動実行する。**Automations 一覧で行を右クリックすると、**Run now**、**Open in new tab**、**Copy link** が出る。cron や webhook を放置する前に、無害な payload で **Run now** を一度実行する。次の tick を待たずに同じ action 経路を確かめられる。
+- **secret は automation の依存になりうる。**org secret を削除する前、Secrets ページにはその secret を使っている Preflight check を持つ automation が一覧される。先にローテーションまたは再バインドする。先に消すと、設定掃除が障害になる。
+- **Preflight はコストゲートであり、正しさの証明ではない。**無関係なイベントを安く弾くには有効だが、preflight が通っても、破壊的な action は明示的レビューの後ろに置く。
+
+- **Bot 作成の automation にはポリシーが必要。**11 月 24 日以降、Bot の Automations 設定には **Auto-approve automations** があり、enterprise admin は Trigger policies で Bot が自身の automation を保存する前に人的承認を必須化できる。本番に触れる、大きく課金される、自身の trigger 面を広げうる Bot では auto-approve を切っておく。
+- **フィルタ済みの正確なビューを共有する。**11 月 24 日以降、Automations 一覧の filter は URL に保存され、右クリックで automation/reminder を enable/disable できる。運用レビューでは filtered link を共有し、全員が同じキューを開くようにする。
+
 ## 検証チェックリスト
 
 - [ ] トリガーを手動で一度発火（`/devin test` とコメント、または失敗コミットを push）し、イベントペイロード付きでセッションが始まるのを確認した
@@ -150,3 +161,4 @@ Automations ページ右上の **Create automation** ドロップダウンに 4 
 - [Automations — ドキュメント](https://docs.devin.ai/product-guides/automations)
 - [Devin Automations QuickStart（動画）](https://www.youtube.com/watch?v=6xxKtIpgOyE)
 - 関連：[ガイド 3 — 定期監視 Bot](bots-202-scheduled-sentinel.md) cron の上に Bot の判断を載せる
+- [Release notes — 2026-11-23](https://docs.devin.ai/release-notes/overview) — 右クリックの `Run now`；secret 削除時に Preflight 依存を警告

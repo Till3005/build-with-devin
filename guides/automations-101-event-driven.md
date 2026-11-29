@@ -94,6 +94,8 @@ Notes that bite people:
 - A GitHub trigger must name a specific repo
 - Manage automations declaratively with the **Terraform provider** if you're running many
 - The v3 session-create API accepts `memory_enabled: false` — the spawned session (and its child sessions) runs with memory off, for automations that shouldn't carry learned context between runs
+- As of Nov 26, dispatch-status notifications can post to a Slack channel through the v3 API's `notifications.slack`; use it for fleet visibility, not as the work result itself
+- Since Nov 25, Jira Rovo sessions started by mention or assignment apply your configured Jira playbooks and receive the work item's attachments; keep label macros in the playbook and let attachments carry evidence
 
 ## Walkthrough — an automation built, fired and verified on Devin Desktop v3.14 (Pro plan)
 
@@ -127,6 +129,15 @@ The *Create with Devin* path end-to-end: describe a weekly changelog sweep in pl
 ![8. The verified output — a real categorized changelog of the week's 103 commits, delivered as a file](https://till3005.github.io/built-with-devin/assets/guides/automations-101-event-driven/step8-report.webp)
 *8. The verified output — a real categorized changelog of the week's 103 commits, delivered as an artifact*
 
+## Operate it safely
+
+- **Manual run before trusting the schedule.** On the Automations list, right-click a row for **Run now**, **Open in new tab**, and **Copy link**. Use **Run now** once with a harmless payload before leaving a cron or webhook unattended; it exercises the same action path without waiting for the next tick.
+- **Secrets can be automation dependencies.** Before deleting an org secret, the Secrets page lists the automations whose Preflight checks use it. Rotate or rebind those checks first; deleting the secret first turns a configuration cleanup into an outage.
+- **Preflight is a cost gate, not a correctness proof.** Use it to skip irrelevant events cheaply, but keep destructive actions behind explicit review even when the preflight passes.
+
+- **Bot-created automations need a policy.** Since Nov 24, a Bot's Automations settings include **Auto-approve automations**; enterprise admins can require human approval before any Bot saves its own automations under Trigger policies. Keep auto-approve off for Bots that can touch production, spend aggressively, or widen their own trigger surface.
+- **Share the exact filtered view.** Since Nov 24, Automations-list filters are saved in the URL, and right-click can enable or disable an automation or reminder. Use filtered links in ops reviews so everyone opens the same queue.
+
 ## Verify it
 
 - [ ] Fire the trigger manually once (comment `/devin test`, or push a failing commit) and watch a session start with the event payload
@@ -150,3 +161,4 @@ The *Create with Devin* path end-to-end: describe a weekly changelog sweep in pl
 - [Automations — docs](https://docs.devin.ai/product-guides/automations)
 - [Devin Automations QuickStart (video)](https://www.youtube.com/watch?v=6xxKtIpgOyE)
 - Related: [Guide 3 — Scheduled-sentinel Bot](bots-202-scheduled-sentinel.md) for adding Bot judgment on top of a cron
+- [Release notes — Nov 23, 2026](https://docs.devin.ai/release-notes/overview) — right-click `Run now`; secret deletion warns about Preflight dependencies

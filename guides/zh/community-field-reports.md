@@ -67,11 +67,10 @@
 
 ## Bots 时代——第一批回执（2026 年 11 月）
 
-发布后的报告还薄，但值得盯着——三份都是自述，无独立基准：
+发布后的报告还薄，但值得盯着——两份都是自述，无独立基准：
 
 - **swyx 的一周**——把一个 Devin Bots 组织交给了 AEO、QA、跨平台移植、个人事务和视频剪辑；搬离了本地 worktree。结论：*"你要的不是 'AI 员工'，而是对结果负责的 agent 管理者。"* 他自己标注的保留意见：与 Cognition 有关联、无质量指标——从业者报告，不是基准（[帖子](https://x.com/swyx/status/2122746401482592549)）。
 - **raijuna 的 100 天**——自家 agent 工厂的运营者把工厂移植到 Bots。Day 1：~15 个 Bot 上线，仅搭建就烧掉每周额度 18%，对 UX 的诚实抱怨（会话追踪扛不住舰队规模）。Day 2：GPT 模型上 Bot 几分钟就丢上下文（他的保留：可能是模型问题），一周没了 33%——*目前"还比不过开源自建"*（[Day 1](https://www.raijuna.com/blog/devin-100-day-challenge-day-1)、[Day 2](https://www.raijuna.com/blog/devin-100-day-challenge-day-2)）。
-- **SupaSEO**——目前最干净的可交付物：8 Bot 的 Chief-of-Staff→负责→专家链 ~48 小时建成一个收费 SaaS（本地 SEO + AI 引用追踪，$99），~951 commits；人类只写落地页。他的可复现技巧：专家 Bot 跨项目共享、提示词细粒度（[发布串](https://x.com/noah_z_zhang/status/2124146220159377769)）。
 
 ## 蒸馏出的教训
 
@@ -101,6 +100,10 @@ Cognition 自己委派最多的任务：**前端修复、版本升级、文档�
 **Tavrn 的 HIPAA 租户舰队。** 8 个工程师在 HIPAA 租户里（SSO、权限范围、审计日志）从 Slack 给跨工程/运营/客服/销售的 Devin 派活：六周 1,600 个会话 → 1,800+ 个 PR，已评审 PR 合并率 ~80%，上个月合并代码的 93% 由 Devin 产出。真正的故事在中位数：告警→调查只要 35 秒，~90% 告警拿到完整在线调查，运营/客服/销售转给工程的问题量降了 ~80%——五分之四被 Devin 的回答吸收了。抄法：收益不在更多 PR，在于「调查变得免费」——一个每日 automation 重新调查质检失败的案例，系统自己的评估结果反过来喂给它活。防什么：「把全公司的问题都给它」成立的前提，是租户权限早已做死——先把 SSO/权限范围/审计日志做对，再开水龙头。
 
 **Hamming 的「Devinable」框架。** Hamming 不问「Devin 能不能做这个任务」，而是把活分成 Devinable 与非 Devinable：任务必须同时满足有界、规格清晰、有客观评估（测试、检查、数字）才算合格。在此之上他们有意识地让代码库对 agent 友好：函数式优先于 OOP，评估驱动优先于无断言测试。结果：Devin 贡献全公司 25% 代码量，与两位人类工程师并列第一。抄法：这套过滤器明天就能用——派活前检查「有界+规格+客观评估」，缺一样，失败就是你的任务形状问题，不是模型问题。防什么：为 agent 优化代码库是真金白银的投入——只有 fleet 规模够大才回本。
+
+**Rick Blalock 的混合边界。** Blalock 在 beta 期把一个广义 Grok Bot 组织迁到 Devin：先审计每个 Bot，导出共享 skills，做 Bot↔skill 映射，补上完成示例，然后让 Devin 一次性重建整套包，并把共享 skills 打包成 plugin。迁移成本约 **$300**、大约一个晚上。真正重要的是他最后划出的边界：Devin Bots 保留代码、PR、构建、发布、部署、依赖/CVE、SRE 和技术调查；业务、市场、财务、内容、SEO/AEO、运营退回 Grok，因为 Devin 的引力会把工作拉向 PR/review 循环，同一服务多账号 connector 不顺，浏览器登录脆弱，一些业务任务还触发过早能力拒绝。抄法：迁移方法值得抄；approval、merge、deployment、verification、rollback 必须保持独立事件。防什么：这是短期 beta 自报——他还记录 9 条 report route 因权限错误静默失败；保留的 60 个 routines 里只有 20 个仍启用。
+
+**Ahead 的试点过滤器。** Ahead 内部企业技术团队的试点在四周里测试了 8 个生产用例，7 个成功；唯一失败归因于 story 选择，而不是工具。操作形状和结果同样重要：Devin Local 用于人机协作，Devin Cloud 跑在无生产权限的受限账号下，PR 由人类审查后才合并；前置条件是健康的 GitHub 仓库、扎实的 Confluence 文档、定义清楚的 Jira stories。抄法：扩大试点前，把 story 质量和文档卫生当作 preflight 门槛。防什么：报告里的 onboarding 对比（~16 小时 vs 6–9 周、估算节省 $37k）是内部估算，不是独立基准。
 
 **Cognition 自己的成绩单。** 这份 18 个月表现复核是厂商里少见的诚实：PR 合并率 34%→67%，漏洞修复比人快 20 倍（30 分钟→1.5 分钟/个），ETL 迁移 10 倍，测试覆盖率常见地从 50–60% 升到 80–90%，自家 webapp 约三分之一 commit 是 Devin 写的——而且它点名了自己的弱点：需求模糊、中途改范围、软技能（不会反驳一个烂计划）。抄法：拿它在组织内部设预期——Devin 的强项是机械可测的，它的失败模式恰好是一份好 brief 能防住的那几种。防什么：所有强项数字都是厂商自报——这份复核本身是样板：引用任何数字前，先照它的方法审计你自己的 fleet。
 
@@ -150,3 +153,5 @@ Cognition 自己委派最多的任务：**前端修复、版本升级、文档�
 - [Cognition — Devin's 2025 Performance Review](https://cognition.com/blog/devin-annual-performance-review-2025) — strengths and named weaknesses, 18 months of internal numbers
 - [Tavrn customer story](https://devin.ai/customers/tavrn) · [Hamming customer story](https://devin.ai/customers/hamming) · [Crosby customer story](https://devin.ai/customers/crosby) — fleet telemetry, the "Devinable" task filter, lawyer-in-the-loop triage
 - [AI Engineer — Walden Yan: 40× merged PRs on 2.7× engineers](https://aietalks.com/talks/40x-more-merged-prs-with-2-7x-the-engineers) — Cognition's internal software-factory talk
+- [Ahead Replay — 四周 Devin 试点](https://rss.com/podcasts/craig-meeting-recaps/3240600/) —— 8 个生产用例 7 个成功；失败源于 story 选择，云端受限账号 + 人类 PR 审查
+- [Rick Blalock — 把 Grok Bots 迁到 Devin Bots](https://www.rickblalock.dev/scratch-notes/learnings-from-moving-my-grok-bots-to-devin-bots/) —— 早期 beta 混合边界报告：迁移约 $300；PR 型工作适配，业务工作退回

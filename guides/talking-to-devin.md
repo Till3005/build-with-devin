@@ -41,6 +41,10 @@ Practical consequences:
 - **Split big work into verifiable sub-tasks** — one session per sub-task, each with its own success check (this is also why Guide 11's migration pattern works: hundreds of small PRs, each verifiable).
 - **Use Skills for the repeatable** — anything you'll ask more than twice goes in a `SKILL.md`; Devin invokes it automatically (Guide 16).
 
+## Composer mechanics that help the doctrine
+
+Since Nov 24, the session composer supports rich formatting: select text for bold/italic/strike/code/lists/quotes/code blocks, paste rich text, or type Markdown directly. Use this to make the brief scannable — command blocks as code, constraints as bullets, verification as a checklist. Formatting is not a substitute for semantic precision: a beautiful vague brief is still vague.
+
 ## From instructing to owning
 
 A session instruction answers *"do this task well"*. A Bot outcome prompt answers *"own this area"*. The doctrine is the same — specificity, boundaries, checkable success — but the object changes from a task to a responsibility. Once you're fluent here, [the outcome-prompts reference](bot-outcome-prompts.md) shows how the same muscles produce the Android Bot's 1,134 PRs.

@@ -67,11 +67,10 @@ Devin の運用データを公開している実組織——異常に記録の�
 
 ## Bots 時代——最初の領収書（2026 年 11 月）
 
-ローンチ後のレポートはまだ薄いが、追う価値がある——3 つとも自己申告で、独立ベンチマークなし：
+ローンチ後のレポートはまだ薄いが、追う価値がある——2 件とも自己申告で、独立ベンチマークなし：
 
 - **swyx の 1 週間**——Devin Bots の組織に AEO、QA、クロスプラットフォーム移植、個人管理、動画編集を任せ、ローカル worktree から離れた。結論：*「欲しいのは 'AI 従業員' ではなく、アウトカムを所有するエージェントマネージャーだ」*。本人が明記する留保：Cognition 関連、品質指標なし——実践者レポートでありベンチマークではない（[投稿](https://x.com/swyx/status/2122746401482592549)）。
 - **raijuna の 100 Days**——自前のエージェントファクトリーの運営者が Bots へ移植。Day 1：約 15 Bot 稼働、セットアップだけで週間クォータの 18%、率直な UX 不満（セッション追跡がフリートにスケールしない）。Day 2：GPT モデルで Bot が数分でコンテキストを喪失（本人の留保：モデルのせいかも）、週の 33% が消えた——現時点で*「オープンソースの自前構築には敵わない」*（[Day 1](https://www.raijuna.com/blog/devin-100-day-challenge-day-1)、[Day 2](https://www.raijuna.com/blog/devin-100-day-challenge-day-2)）。
-- **SupaSEO**——これまでで最もクリーンな出荷物：8 Bot の Chief-of-Staff→リード→スペシャリスト チェーンが約 48 時間で有料 SaaS（ローカル SEO + AI 引用追跡、$99）を構築、約 951 commits。人間が書いたのはランディングページのみ。再現可能なコツ：スペシャリスト Bot はプロジェクト横断で共有、プロンプトは細粒度（[ローンチスレッド](https://x.com/noah_z_zhang/status/2124146220159377769)）。
 
 ## 抽出された教訓
 
@@ -101,6 +100,10 @@ Cognition 自身が最も委任するタスク：**フロントエンド修正�
 **Tavrn の HIPAA テナント艦隊。** 8 人のエンジニアが HIPAA テナント内（SSO・スコープ権限・監査ログ）で Slack から eng/ops/CS/sales 横断の Devin に指示：6 週間で 1,600 セッション → 1,800+ PR、決定済み PR のマージ率 ~80%、先月のマージコードの 93% が Devin 発。本質は中央値：アラート→調査 35 秒、~90% のアラートがスレッド内で完全調査、ops/CS/sales から eng への質問は ~80% 減——5 件中 4 件は Devin の回答で吸収。真似る点：価値は PR 数ではなく「調査が無料になる」こと——日次 automation が品質判定落ちの案件を再調査し、システム自身の評価が次の仕事を供給する。注意点：「全社の質問を投げる」が成立するのはテナント権限が最初から完璧だから——SSO/スコープ/監査ログを先に固めてから蛇口を開ける。
 
 **Hamming の「Devinable」フレームワーク。** Hamming は「Devin にできるか」ではなく、タスクを Devinable / 非 Devinable に振り分ける：有界・仕様が明確・客観的評価（テスト・チェック・数値）があるものだけが合格。その上でコードベース自体をエージェント向けに最適化：OOP より関数型、無アサーションテストより eval 駆動。結果：Devin が全コード量の 25% を生成し、人間エンジニア 2 人と並ぶトップ貢献者。真似る点：明日から使えるフィルター——派遣前に「有界+仕様+客観評価」を確認。どれか欠けたら、失敗はモデルではなくタスクの形の問題。注意点：エージェント向けコードベース最適化は本物の投資——艦隊規模が見合って初めて回収できる。
+
+**Rick Blalock のハイブリッド境界。** Blalock は beta 期に広義の Grok Bot 組織を Devin へ移植した。各 Bot を監査し、共有 skills を書き出し、Bot↔skill を対応づけ、完成例を加えたうえで、Devin にパッケージを一括再構築させ、共有 skills を plugin として包装させた。移植費は約 **$300**、時間はほぼ一晩。重要なのは最終境界である。Devin Bots は code、PR、build、release、deploy、dependency/CVE、SRE、技術調査を保持し、business、marketing、finance、content、SEO/AEO、operations は Grok に戻した。Devin の重力が仕事を PR/review loop へ引き込み、同一サービスの複数アカウント connector が不自由で、browser sign-in が脆く、一部 business task は premature capability refusal を招いたためだ。真似る点：移行方法は有用。approval・merge・deployment・verification・rollback は独立イベントに保つ。注意点：短期 beta の自己報告——permission error で 9 本の report route が静かに失敗し、保持した 60 routines のうち enabled は 20 のみだった。
+
+**Ahead のパイロットフィルター。** Ahead 社内の enterprise-tech パイロットは 4 週間で 8 件の本番ユースケースを検証し、7 件が成功。失敗した 1 件はツールではなく story 選択に起因するとされた。結果と同じく重要なのは運用形状である。Devin Local は補助作業に使い、Devin Cloud は本番アクセスのない制限アカウントで動かし、PR は人間がレビューしてからマージする。前提条件は健全な GitHub リポジトリ、十分な Confluence ドキュメント、明確な Jira stories。真似る点：パイロット拡大前に story 品質とドキュメント衛生を preflight ゲートにする。注意点：報告された onboarding 比較（~16 時間 vs 6–9 週間、推定 $37k 削減）は社内推計であって独立ベンチマークではない。
 
 **Cognition 自身の通信簿。** 18 ヶ月のパフォーマンスレビューはベンダーとして異例に正直：PR マージ率 34%→67%、脆弱性修正は人間の 20 倍速（30 分→1.5 分/件）、ETL 移行 10 倍、カバレッジは概ね 50–60%→80–90%、自社 webapp コミットの約 1/3 が Devin 作——弱点も名指ししている：曖昧な要件、途中でのスコープ変更、ソフトスキル（悪い計画に異議を唱えない）。真似る点：組織内の期待値設定に使う——Devin の強みは機械的で測定可能、失敗モードは良い brief が防げるものだけ。注意点：強みの数字はすべてベンダー公表——このレビュー自体が、どの数字も引用する前に自艦隊を監査する方法の見本。
 
@@ -149,3 +152,5 @@ Cognition 自身が最も委任するタスク：**フロントエンド修正�
 - [Cognition — Devin's 2025 Performance Review](https://cognition.com/blog/devin-annual-performance-review-2025) — strengths and named weaknesses, 18 months of internal numbers
 - [Tavrn customer story](https://devin.ai/customers/tavrn) · [Hamming customer story](https://devin.ai/customers/hamming) · [Crosby customer story](https://devin.ai/customers/crosby) — fleet telemetry, the "Devinable" task filter, lawyer-in-the-loop triage
 - [AI Engineer — Walden Yan: 40× merged PRs on 2.7× engineers](https://aietalks.com/talks/40x-more-merged-prs-with-2-7x-the-engineers) — Cognition's internal software-factory talk
+- [Ahead Replay — 4 週間の Devin パイロット](https://rss.com/podcasts/craig-meeting-recaps/3240600/) — 本番 8 件中 7 件成功；失敗は story 選択、クラウド制限アカウント + 人間の PR レビュー
+- [Rick Blalock — Grok Bots から Devin Bots への移行](https://www.rickblalock.dev/scratch-notes/learnings-from-moving-my-grok-bots-to-devin-bots/) — 初期 beta のハイブリッド境界報告：移植約 $300、PR 型は適合、business work は逆戻り

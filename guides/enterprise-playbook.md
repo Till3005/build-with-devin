@@ -56,10 +56,16 @@ Six deployment shapes, distilled from the companies that published results. Most
 
 | | |
 | --- | --- |
-| Deployment | Hamming: Devin writes 25% of code volume. Litera: regression cycles cut 90%. Eight Sleep: 8× more shipped. Zeb (SAP consultancy): delivery **4 weeks → 2.5 weeks**; 142 objects in 8 days |
+| Deployment | Hamming: Devin writes 25% of code volume. Litera: regression cycles cut 90%. Eight Sleep: 8× more shipped. Zeb: NetSuite→Databricks delivery **4 weeks → 2.5 weeks**; separate unnamed Fortune 500 energy migration: **142 objects in 8 days** |
 | Mechanism | Devin owns a stage of the pipeline — regression testing, QA — not the whole product |
 
 **How to copy:** find the pipeline stage with the worst human cost (regression cycles, QA); assign it to a Bot or automation; measure the stage's cycle time before/after.
+
+**Self-hosted execution note.** [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) is the separate surface for running sessions on your own infrastructure. Treat it as an infrastructure decision, not a seventh rollout shape: your orchestrator must enforce the session network policy outside Devin-managed VMs.
+
+**Incident tooling update.** Since Nov 25, [Incident.io](https://docs.devin.ai/release-notes/2026) can trigger automations and Devin Oncall responders from alerts/incidents, and can start Oncall incidents from Incident.io's Slack channels, including routing across organizations. Treat the integration as plumbing — the rollout shape is still "first responder with a measured pre-investigation rate."
+
+**Snapshot hygiene.** Since Nov 25, repository-level blueprints accept [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference) such as `blob:none` or `tree:0`, plus clone controls for `depth`, tags, submodules, and LFS. At enterprise scale, use partial clones to reduce snapshot-build cost on very large repos — then verify any test, codegen, migration, or release step that expects full history, tags, submodule contents, or LFS objects.
 
 ## Anti-patterns the cases imply
 
@@ -86,5 +92,6 @@ Six deployment shapes, distilled from the companies that published results. Most
 ## Sources
 
 - [devin.ai/customers](https://devin.ai/customers) — all cases and numbers cited
+- [Devin for Databricks Migrations](https://devin.ai/blog/devin-for-databricks-migrations) — Zeb timing and the separate 142-object energy-company migration
 - [built-with-devin — enterprise index](https://github.com/Till3005/built-with-devin#enterprise-deployments) — the registry's verified case table
 - [Devin for Admins](https://learndevin.com/course/devin-for-admins) — the official 11-lesson admin course: blueprint hierarchy, secrets posture, ACU governance, rollout analytics (free lessons; exam needs Enterprise)

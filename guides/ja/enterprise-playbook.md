@@ -56,10 +56,16 @@
 
 | | |
 | --- | --- |
-| 導入 | Hamming：Devin がコード量の 25% を記述。Litera：回帰サイクル 90% 短縮。Eight Sleep：出荷量 8 倍。Zeb（SAP コンサル）：デリバリー **4 週間 → 2.5 週間**、8 日で 142 オブジェクト |
+| 導入 | Hamming：Devin がコード量の 25% を記述。Litera：回帰サイクル 90% 短縮。Eight Sleep：出荷量 8 倍。Zeb：NetSuite→Databricks デリバリー **4 週間 → 2.5 週間**、別件の未公開 Fortune 500 エネルギー企業：**8 日で 142 オブジェクト** |
 | 機構 | Devin はパイプラインの一段階——回帰テスト、QA——を所有する。製品全体ではない |
 
 **真似る方法：** 人間コストが最悪のパイプライン段階（回帰サイクル、QA）を見つける；Bot か自動化に割り当てる；その段階のサイクルタイムを前後で測る。
+
+**セルフホスト実行メモ。** [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) は、自前インフラでセッションを実行する独立したサーフェス。7 つ目のロールアウト形態ではなくインフラ判断として扱う。Devin 管理 VM の外では、オーケストレーターがセッションのネットワークポリシーを強制しなければならない。
+
+**インシデント tooling 更新。** 11 月 25 日以降、[Incident.io](https://docs.devin.ai/release-notes/2026) は alerts/incidents から automations と Devin Oncall responders を起動でき、Incident.io の Slack チャンネルから Oncall incidents を開始できる。組織横断ルーティングも可能。統合は配管にすぎない——rollout の形は依然「一次応答 + 測定された事前調査率」である。
+
+**スナップショット衛生。** 11 月 25 日以降、repository-level blueprints は [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference)（`blob:none` や `tree:0`）と `depth`・tags・submodules・LFS の clone 制御を受け付ける。エンタープライズ規模では巨大 repo の snapshot build コストを partial clone で下げられる——ただし完全な history・tags・submodule 内容・LFS objects を期待する test/codegen/migration/release 手順は必ず検証する。
 
 ## 事例が示唆するアンチパターン
 
@@ -86,5 +92,6 @@
 ## 出典
 
 - [devin.ai/customers](https://devin.ai/customers) — 引用したすべての事例と数値
+- [Devin for Databricks Migrations](https://devin.ai/blog/devin-for-databricks-migrations) — Zeb の期間と別件の 142 オブジェクト移行
 - [built-with-devin — エンタープライズ索引](https://github.com/Till3005/built-with-devin#enterprise-deployments) — レジストリの検証済み事例表
 - [Devin for Admins](https://learndevin.com/course/devin-for-admins) — 公式 11 レッスンの管理者コース：ブループリント階層、シークレット体制、ACU ガバナンス、ロールアウト分析（レッスン無料、試験は Enterprise 必要）

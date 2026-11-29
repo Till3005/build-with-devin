@@ -94,6 +94,8 @@ Automations 页面右上 **Create automation** 下拉里有四条创建路径：
 - GitHub 触发器必须指定具体 repo
 - automation 多了用 **Terraform provider** 声明式管理
 - v3 的会话创建 API 接受 `memory_enabled: false`——派生会话（及其子会话）全程不开记忆，适合不希望跨运行携带学习上下文的 automation
+- 自 11 月 26 日起，dispatch 状态通知可以通过 v3 API 的 `notifications.slack` 发到 Slack 频道；它是舰队可见性，不是工作结果本身
+- 自 11 月 25 日起，通过 mention 或 assignment 启动的 Jira Rovo 会话会套用配置好的 Jira playbooks，并接收 work item 附件；label 宏留在 playbook 里，让附件承载证据
 
 ## 实录演示 —— 真建、真触发、真验证一个 automation，录于 Devin Desktop v3.14（Pro 方案）
 
@@ -127,6 +129,15 @@ Automations 页面右上 **Create automation** 下拉里有四条创建路径：
 ![8. 验证过的产出——一份真把本周 103 个 commit 分类的 changelog，以附件交付](https://till3005.github.io/built-with-devin/assets/guides/automations-101-event-driven/step8-report.webp)
 *8. 验证过的产出——一份真把本周 103 个 commit 分类的 changelog，以 artifact 交付*
 
+## 安全地运营它
+
+- **信任排程前先手动跑一遍。**在 Automations 列表里右键一行，可以看到 **Run now**、**Open in new tab** 和 **Copy link**。在让 cron 或 webhook 无人值守运行前，先用 **Run now** 带一个无害 payload 跑一次；它会走同一条 action 路径，不必等下一次触发。
+- **secret 可能是 automation 的依赖。**删除 org secret 前，Secrets 页面会列出哪些 automation 的 Preflight check 正在使用它。先轮换或重新绑定这些检查；直接删除会把一次配置清理变成故障。
+- **Preflight 是成本闸门，不是正确性证明。**用它便宜地跳过无关事件；但即使 preflight 通过，破坏性动作仍要留在显式 review 后面。
+
+- **Bot 创建的 automation 需要策略。**自 11 月 24 日起，Bot 的 Automations 设置里有 **Auto-approve automations**；企业管理员也能在 Trigger policies 里要求 Bot 保存自己的 automation 前必须经人批准。凡能碰生产、可能高额消耗、或会扩大自身 trigger 面的 Bot，都不要开 auto-approve。
+- **分享精确的过滤视图。**自 11 月 24 日起，Automations 列表过滤条件会保存在 URL；右键可启用或停用 automation/reminder。运营复盘时分享过滤链接，让所有人打开同一个队列。
+
 ## Verify it
 
 - [ ] 手动触发一次（评论 `/devin test` 或推一个失败 commit），看到会话带着事件载荷启动
@@ -150,3 +161,4 @@ Automations 页面右上 **Create automation** 下拉里有四条创建路径：
 - [Automations — docs](https://docs.devin.ai/product-guides/automations)
 - [Devin Automations QuickStart (video)](https://www.youtube.com/watch?v=6xxKtIpgOyE)
 - 相关：[第 3 篇 — 定时哨兵 Bot](bots-202-scheduled-sentinel.md)（在 cron 之上加 Bot 判断）
+- [Release notes — 2026-11-23](https://docs.devin.ai/release-notes/overview) — 右键 `Run now`；删除 secret 前提示 Preflight 依赖

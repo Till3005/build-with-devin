@@ -56,10 +56,16 @@
 
 | | |
 | --- | --- |
-| 部署 | Hamming：Devin 写 25% 代码量。Litera：回归周期缩短 90%。Eight Sleep：交付量 8×。Zeb（SAP 咨询）：交付周期 **4 周 → 2.5 周**；8 天 142 个对象 |
+| 部署 | Hamming：Devin 写 25% 代码量。Litera：回归周期缩短 90%。Eight Sleep：交付量 8×。Zeb：NetSuite→Databricks 交付 **4 周 → 2.5 周**；另一家未具名财富 500 能源企业：**8 天 142 个对象** |
 | 机制 | Devin 拥有管线的一个阶段——回归测试、QA——而不是整个产品 |
 
 **怎么抄：** 找人力成本最痛的那个管线阶段（回归周期、QA）；指派给 Bot 或 automation；量这个阶段的前后周期时间。
+
+**自托管执行说明。** [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) 是在自有基础设施上运行会话的独立面。把它当基础设施决策，而不是第七种推广形态：在 Devin 托管 VM 之外，你的 orchestrator 必须执行会话网络策略。
+
+**事故工具更新。** 自 11 月 25 日起，[Incident.io](https://docs.devin.ai/release-notes/2026) 可以从告警/事故触发 automations 和 Devin Oncall responders，也能从 Incident.io 的 Slack 频道启动 Oncall incidents，并支持跨组织路由。把集成当管道——rollout 形状仍然是“一线响应 + 可度量的预调查率”。
+
+**快照卫生。** 自 11 月 25 日起，仓库级 blueprints 支持 [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference)（如 `blob:none` 或 `tree:0`），并有 `depth`、tags、submodules、LFS 等 clone 控制。企业规模下，大仓库可用 partial clones 降低 snapshot build 成本——但要验证依赖完整 history、tags、submodule 内容或 LFS 对象的测试、codegen、迁移或发布步骤。
 
 ## 案例隐含的反面教材
 
@@ -86,5 +92,6 @@
 ## Sources
 
 - [devin.ai/customers](https://devin.ai/customers) — 引用的全部案例与数字
+- [Devin for Databricks Migrations](https://devin.ai/blog/devin-for-databricks-migrations)——Zeb 周期，以及另一起 142 对象能源企业迁移
 - [built-with-devin — 企业索引](https://github.com/Till3005/built-with-devin#enterprise-deployments) — 登记表里的已核验案例表
 - [Devin for Admins](https://learndevin.com/course/devin-for-admins) — 官方 11 课管理员课程：蓝图层级、密钥态势、ACU 治理、推广分析（课程免费，考试需 Enterprise）
