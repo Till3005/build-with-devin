@@ -63,6 +63,10 @@
 
 **自托管执行说明。** [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) 是在自有基础设施上运行会话的独立面。把它当基础设施决策，而不是第七种推广形态：在 Devin 托管 VM 之外，你的 orchestrator 必须执行会话网络策略。
 
+**事故工具更新。** 自 11 月 25 日起，[Incident.io](https://docs.devin.ai/release-notes/2026) 可以从告警/事故触发 automations 和 Devin Oncall responders，也能从 Incident.io 的 Slack 频道启动 Oncall incidents，并支持跨组织路由。把集成当管道——rollout 形状仍然是“一线响应 + 可度量的预调查率”。
+
+**快照卫生。** 自 11 月 25 日起，仓库级 blueprints 支持 [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference)（如 `blob:none` 或 `tree:0`），并有 `depth`、tags、submodules、LFS 等 clone 控制。企业规模下，大仓库可用 partial clones 降低 snapshot build 成本——但要验证依赖完整 history、tags、submodule 内容或 LFS 对象的测试、codegen、迁移或发布步骤。
+
 ## 案例隐含的反面教材
 
 - **是同事，不是工具。** 数字大的部署都给 Devin 所有权（repo、面、阶段），不是派活——和第 1–5 篇同一个教训。
