@@ -65,7 +65,7 @@ Seis formas de implantação, destiladas das empresas que publicaram resultados.
 
 **Atualização de ferramentas de incidente.** Desde 25/11, o [Incident.io](https://docs.devin.ai/release-notes/2026) pode disparar automations e responders do Devin Oncall a partir de alertas/incidentes, e pode abrir incidents do Oncall nos canais Slack do Incident.io, incluindo roteamento entre organizações. Trate a integração como encanamento — a forma de rollout continua sendo "primeiro respondedor com taxa de pré-investigação medida."
 
-**Higiene de snapshots.** Desde 25/11, blueprints no nível do repositório aceitam [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference) como `blob:none` ou `tree:none`, além de controles de clone para `depth`, tags, submodules e LFS. Em escala enterprise, use clones parciais para reduzir o custo de build de snapshots em repos muito grandes — depois verifique qualquer etapa de teste, codegen, migração ou release que espere histórico completo, tags, conteúdo de submodules ou objetos LFS.
+**Higiene de snapshots.** Desde 25/11, blueprints no nível do repositório aceitam [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference) como `blob:none` ou `tree:0`, além de controles de clone para `depth`, tags, submodules e LFS. Em escala enterprise, use clones parciais para reduzir o custo de build de snapshots em repos muito grandes — depois verifique qualquer etapa de teste, codegen, migração ou release que espere histórico completo, tags, conteúdo de submodules ou objetos LFS.
 
 ## Anti-padrões que os casos implicam
 

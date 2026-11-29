@@ -65,7 +65,7 @@ Six deployment shapes, distilled from the companies that published results. Most
 
 **Incident tooling update.** Since Nov 25, [Incident.io](https://docs.devin.ai/release-notes/2026) can trigger automations and Devin Oncall responders from alerts/incidents, and can start Oncall incidents from Incident.io's Slack channels, including routing across organizations. Treat the integration as plumbing — the rollout shape is still "first responder with a measured pre-investigation rate."
 
-**Snapshot hygiene.** Since Nov 25, repository-level blueprints accept [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference) such as `blob:none` or `tree:none`, plus clone controls for `depth`, tags, submodules, and LFS. At enterprise scale, use partial clones to reduce snapshot-build cost on very large repos — then verify any test, codegen, migration, or release step that expects full history, tags, submodule contents, or LFS objects.
+**Snapshot hygiene.** Since Nov 25, repository-level blueprints accept [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference) such as `blob:none` or `tree:0`, plus clone controls for `depth`, tags, submodules, and LFS. At enterprise scale, use partial clones to reduce snapshot-build cost on very large repos — then verify any test, codegen, migration, or release step that expects full history, tags, submodule contents, or LFS objects.
 
 ## Anti-patterns the cases imply
 

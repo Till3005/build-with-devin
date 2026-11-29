@@ -65,7 +65,7 @@
 
 **事故工具更新。** 自 11 月 25 日起，[Incident.io](https://docs.devin.ai/release-notes/2026) 可以从告警/事故触发 automations 和 Devin Oncall responders，也能从 Incident.io 的 Slack 频道启动 Oncall incidents，并支持跨组织路由。把集成当管道——rollout 形状仍然是“一线响应 + 可度量的预调查率”。
 
-**快照卫生。** 自 11 月 25 日起，仓库级 blueprints 支持 [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference)（如 `blob:none` 或 `tree:none`），并有 `depth`、tags、submodules、LFS 等 clone 控制。企业规模下，大仓库可用 partial clones 降低 snapshot build 成本——但要验证依赖完整 history、tags、submodule 内容或 LFS 对象的测试、codegen、迁移或发布步骤。
+**快照卫生。** 自 11 月 25 日起，仓库级 blueprints 支持 [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference)（如 `blob:none` 或 `tree:0`），并有 `depth`、tags、submodules、LFS 等 clone 控制。企业规模下，大仓库可用 partial clones 降低 snapshot build 成本——但要验证依赖完整 history、tags、submodule 内容或 LFS 对象的测试、codegen、迁移或发布步骤。
 
 ## 案例隐含的反面教材
 
