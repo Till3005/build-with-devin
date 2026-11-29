@@ -41,6 +41,10 @@ Consequências práticas:
 - **Divida trabalho grande em sub-tarefas verificáveis** — uma sessão por sub-tarefa, cada uma com seu check de sucesso (é também por isso que o padrão de migração do Guia 11 funciona: centenas de PRs pequenos, todos verificáveis).
 - **Skills para o repetitivo** — qualquer coisa que você vai pedir mais de duas vezes vira `SKILL.md`; Devin invoca automaticamente (Guia 16).
 
+## Mecânicas do composer que ajudam a doutrina
+
+Desde 24/11, o composer da sessão suporta formatação rica: selecione texto para negrito/itálico/tachado/código/listas/citações/blocos de código, cole rich text ou digite Markdown diretamente. Use isso para deixar o brief escaneável — comandos como código, restrições como bullets, verificação como checklist. Formatação não substitui precisão semântica: um brief vago bonito continua vago.
+
 ## De instruir para delegar posse
 
 Uma instrução de sessão responde *"faça esta tarefa bem"*. Um outcome prompt de Bot responde *"assuma esta área"*. A doutrina é a mesma — especificidade, limites, sucesso verificável — mas o objeto muda de tarefa para responsabilidade. Fluente aqui, a [referência de outcome-prompts](bot-outcome-prompts.md) mostra como os mesmos músculos produzem os 1.134 PRs do Android Bot.

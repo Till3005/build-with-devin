@@ -41,6 +41,10 @@ Cognition 自身のモデルプロンプトに注釈：
 - **大きな仕事は検証可能なサブタスクに分割**——サブタスクごとに1セッション、それぞれ成功チェック付き（ガイド 11 の移行パターンが効く理由でもある：小さな PR を何百も、すべて検証可能）。
 - **繰り返すものは Skill に。** `SKILL.md` を一度書けば、Devin が自動で呼ぶ（ガイド 16）。
 
+## doctrine を助ける composer の仕組み
+
+11 月 24 日以降、session composer は rich formatting をサポートする。選択文字を bold/italic/strike/code/list/quote/code block にでき、rich text を貼り付けたり Markdown を直接入力したりできる。brief を読みやすくするために使う——コマンドは code block、制約は bullets、検証は checklist。ただし formatting は意味の正確さの代わりにならない。美しい曖昧な brief は依然曖昧である。
+
 ## 「指示」から「所有」へ
 
 セッション指示は*「このタスクをうまくやれ」*に答える。Bot の outcome prompt は*「この領域を持て」*に答える。教義は同じ——具体性、境界、チェック可能な成功——だが対象がタスクから責任に変わる。ここが流暢になったら、[outcome-prompts リファレンス](bot-outcome-prompts.md)が同じ筋肉で Android Bot の 1,134 PR を生む様子を見せてくれる。
