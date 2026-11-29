@@ -147,6 +147,7 @@ Curriculum gaps found by the steward and Source Scout — each needs a fix in al
 
 Open:
 
+- **Guide 4 (bots-203):** Cognition shipped the **Org Charts** canvas in Devin Bots (Nov 26) — one canvas over the whole fleet: outcomes/goals per Bot and what's waiting on you. The guide currently teaches the org-chart *design* pattern but not the product surface for managing it. Add a short section ×4 langs. ([coverage](https://devincentral.com/news/editorial-cognition-launches-org-charts-canvas-for-unified-devin-bot-m))
 - **Proposed new guide (pending approval/budget):** [Outposts + Modal GPU post-training](https://docs.devin.ai/tutorial-library/post-training-modal) (budget-gated).
 
 Resolved Nov 26: the initial 72h official-watchlist wave is complete in all 4 languages. Guide 6 covers automation `Run now` and Preflight secret dependency warnings; Guide 16 covers Offered vs Required plugins, session-scoped MCP approval, secret-bound API-key headers, and Automatic auth; Guides 19 and 11 cover stacked PR boundaries; Guides 1 and 9 cover personal vs Bot memory, Dreaming, automation exclusion, and admin controls. Guide 7 also carries the Outposts pointer.
