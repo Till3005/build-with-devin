@@ -111,7 +111,7 @@ Duas coisas que os posts de lançamento pulam e a documentação explicita:
 
 - **Slack:** dê ao Bot seu próprio app Slack para que sua equipe possa @-mencionar ou mandar DM (Settings → Slack). Toda implantação de equipe reportada roda assim — o Bot vira um colega nomeado num canal.
 - **iMessage:** mande mensagem ao Bot do seu celular.
-- **Web:** desde 27/11, a sidebar Bots tem uma Compact view com seções **Pinned** e **Your bots**; a página All Bots também pode ser aberta pela command palette.
+- **Web:** desde 27/11, a sidebar Bots tem uma Compact view com seções **Pinned** e **Your bots**; a página All Bots também pode ser aberta pela command palette. Desde 27/11, compartilhar um Bot com um grupo pode habilitar mensagens Bot-to-Bot dentro desse grupo. Desde 26/11, usuários de Slack Enterprise Grid podem mandar DM ou mencionar um Bot cuja política de remetentes permita qualquer pessoa no workspace Slack, e voltar a Bots reabre o chat do Bot como estava.
 
 ## Passo 6 — Agendamentos e modos
 

@@ -111,7 +111,7 @@ Bot が何かを報告したら **Needs you**（チャット上部）を開く�
 
 - **Slack：** Bot 専用の Slack アプリを与えれば、チームが @メンションや DM を送れる（Settings → Slack）。報告されているすべてのチーム導入がこの形——Bot がチャンネル内の名前付きのチームメイトになる。
 - **iMessage：** スマホから Bot にテキストを送る。
-- **Web：** 11 月 27 日以降、Bots サイドバーには Compact view と **Pinned** / **Your bots** セクションがあり、All Bots ページは command palette からも開ける。
+- **Web：** 11 月 27 日以降、Bots サイドバーには Compact view と **Pinned** / **Your bots** セクションがあり、All Bots ページは command palette からも開ける。11 月 27 日以降、Bot を group に共有すると、その group 内で Bot-to-Bot messaging を有効化できる。11 月 26 日以降、Slack Enterprise Grid では sender policy が Slack workspace 内の全員を許可する Bot に DM や @メンションを送れ、Bots に戻ると離れたときの Bot chat が再開される。
 
 ## ステップ 6 — スケジュールとモード
 
