@@ -135,6 +135,9 @@ The *Create with Devin* path end-to-end: describe a weekly changelog sweep in pl
 - **Secrets can be automation dependencies.** Before deleting an org secret, the Secrets page lists the automations whose Preflight checks use it. Rotate or rebind those checks first; deleting the secret first turns a configuration cleanup into an outage.
 - **Preflight is a cost gate, not a correctness proof.** Use it to skip irrelevant events cheaply, but keep destructive actions behind explicit review even when the preflight passes.
 
+- **Bot-created automations need a policy.** Since Nov 24, a Bot's Automations settings include **Auto-approve automations**; enterprise admins can require human approval before any Bot saves its own automations under Trigger policies. Keep auto-approve off for Bots that can touch production, spend aggressively, or widen their own trigger surface.
+- **Share the exact filtered view.** Since Nov 24, Automations-list filters are saved in the URL, and right-click can enable or disable an automation or reminder. Use filtered links in ops reviews so everyone opens the same queue.
+
 ## Verify it
 
 - [ ] Fire the trigger manually once (comment `/devin test`, or push a failing commit) and watch a session start with the event payload

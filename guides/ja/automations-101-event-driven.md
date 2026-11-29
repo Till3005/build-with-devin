@@ -135,6 +135,9 @@ Automations ページ右上の **Create automation** ドロップダウンに 4 
 - **secret は automation の依存になりうる。**org secret を削除する前、Secrets ページにはその secret を使っている Preflight check を持つ automation が一覧される。先にローテーションまたは再バインドする。先に消すと、設定掃除が障害になる。
 - **Preflight はコストゲートであり、正しさの証明ではない。**無関係なイベントを安く弾くには有効だが、preflight が通っても、破壊的な action は明示的レビューの後ろに置く。
 
+- **Bot 作成の automation にはポリシーが必要。**11 月 24 日以降、Bot の Automations 設定には **Auto-approve automations** があり、enterprise admin は Trigger policies で Bot が自身の automation を保存する前に人的承認を必須化できる。本番に触れる、大きく課金される、自身の trigger 面を広げうる Bot では auto-approve を切っておく。
+- **フィルタ済みの正確なビューを共有する。**11 月 24 日以降、Automations 一覧の filter は URL に保存され、右クリックで automation/reminder を enable/disable できる。運用レビューでは filtered link を共有し、全員が同じキューを開くようにする。
+
 ## 検証チェックリスト
 
 - [ ] トリガーを手動で一度発火（`/devin test` とコメント、または失敗コミットを push）し、イベントペイロード付きでセッションが始まるのを確認した

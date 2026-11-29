@@ -135,6 +135,9 @@ Automations 页面右上 **Create automation** 下拉里有四条创建路径：
 - **secret 可能是 automation 的依赖。**删除 org secret 前，Secrets 页面会列出哪些 automation 的 Preflight check 正在使用它。先轮换或重新绑定这些检查；直接删除会把一次配置清理变成故障。
 - **Preflight 是成本闸门，不是正确性证明。**用它便宜地跳过无关事件；但即使 preflight 通过，破坏性动作仍要留在显式 review 后面。
 
+- **Bot 创建的 automation 需要策略。**自 11 月 24 日起，Bot 的 Automations 设置里有 **Auto-approve automations**；企业管理员也能在 Trigger policies 里要求 Bot 保存自己的 automation 前必须经人批准。凡能碰生产、可能高额消耗、或会扩大自身 trigger 面的 Bot，都不要开 auto-approve。
+- **分享精确的过滤视图。**自 11 月 24 日起，Automations 列表过滤条件会保存在 URL；右键可启用或停用 automation/reminder。运营复盘时分享过滤链接，让所有人打开同一个队列。
+
 ## Verify it
 
 - [ ] 手动触发一次（评论 `/devin test` 或推一个失败 commit），看到会话带着事件载荷启动
