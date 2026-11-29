@@ -111,7 +111,7 @@ Two things the launch posts skip that the docs spell out:
 
 - **Slack:** give the Bot its own Slack app so your team can @-mention or DM it (Settings → Slack). Every reported team deployment runs this way — the Bot becomes a named teammate in a channel.
 - **iMessage:** text the Bot from your phone.
-- **Web:** since Nov 27, the Bots sidebar has a Compact view plus **Pinned** and **Your bots** sections; the All Bots page is also reachable from the command palette.
+- **Web:** since Nov 27, the Bots sidebar has a Compact view plus **Pinned** and **Your bots** sections; the All Bots page is also reachable from the command palette. Since Nov 27, sharing a Bot with a group can enable Bot-to-Bot messaging inside that group. Since Nov 26, Slack Enterprise Grid users can DM or mention a Bot whose sender policy allows anyone in the Slack workspace, and returning to Bots reopens the Bot chat as it was left.
 
 ## Step 6 — Schedules and modes
 

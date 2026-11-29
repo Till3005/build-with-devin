@@ -111,7 +111,7 @@ Bot 标记事项时打开 **Needs you**（聊天顶部）：
 
 - **Slack：** 给 Bot 配自己的 Slack app，团队就能 @ 或私信它（Settings → Slack）。所有公开的团队部署都这么跑——Bot 变成频道里一个有名有姓的队友。
 - **iMessage：** 手机上直接给 Bot 发短信。
-- **Web：** 自 11 月 27 日起，Bots 侧栏提供 Compact view，并有 **Pinned** 与 **Your bots** 分区；All Bots 页面也可从命令面板打开。
+- **Web：** 自 11 月 27 日起，Bots 侧栏提供 Compact view，并有 **Pinned** 与 **Your bots** 分区；All Bots 页面也可从命令面板打开。自 11 月 27 日起，把 Bot 分享给一个 group 可以启用该 group 内的 Bot-to-Bot messaging。自 11 月 26 日起，在 Slack Enterprise Grid 中，如果 Bot 的发送者策略允许 Slack workspace 内任何人，用户就能 DM 或 @ 它；返回 Bots 时也会恢复离开时的 Bot 聊天状态。
 
 ## 第 6 步 — 排程与模式
 
