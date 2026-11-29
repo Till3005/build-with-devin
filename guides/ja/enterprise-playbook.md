@@ -63,6 +63,10 @@
 
 **セルフホスト実行メモ。** [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) は、自前インフラでセッションを実行する独立したサーフェス。7 つ目のロールアウト形態ではなくインフラ判断として扱う。Devin 管理 VM の外では、オーケストレーターがセッションのネットワークポリシーを強制しなければならない。
 
+**インシデント tooling 更新。** 11 月 25 日以降、[Incident.io](https://docs.devin.ai/release-notes/2026) は alerts/incidents から automations と Devin Oncall responders を起動でき、Incident.io の Slack チャンネルから Oncall incidents を開始できる。組織横断ルーティングも可能。統合は配管にすぎない——rollout の形は依然「一次応答 + 測定された事前調査率」である。
+
+**スナップショット衛生。** 11 月 25 日以降、repository-level blueprints は [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference)（`blob:none` や `tree:none`）と `depth`・tags・submodules・LFS の clone 制御を受け付ける。エンタープライズ規模では巨大 repo の snapshot build コストを partial clone で下げられる——ただし完全な history・tags・submodule 内容・LFS objects を期待する test/codegen/migration/release 手順は必ず検証する。
+
 ## 事例が示唆するアンチパターン
 
 - **同僚ではなくツール。** 高い数値の導入は Devin にタスクではなく所有（リポジトリ、サーフェス、段階）を与えている——ガイド 1–5 と同じ教訓。

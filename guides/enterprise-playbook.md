@@ -63,6 +63,10 @@ Six deployment shapes, distilled from the companies that published results. Most
 
 **Self-hosted execution note.** [Devin Outposts](https://docs.devin.ai/cloud/outposts/overview) is the separate surface for running sessions on your own infrastructure. Treat it as an infrastructure decision, not a seventh rollout shape: your orchestrator must enforce the session network policy outside Devin-managed VMs.
 
+**Incident tooling update.** Since Nov 25, [Incident.io](https://docs.devin.ai/release-notes/2026) can trigger automations and Devin Oncall responders from alerts/incidents, and can start Oncall incidents from Incident.io's Slack channels, including routing across organizations. Treat the integration as plumbing — the rollout shape is still "first responder with a measured pre-investigation rate."
+
+**Snapshot hygiene.** Since Nov 25, repository-level blueprints accept [`clone.filter`](https://docs.devin.ai/onboard-devin/environment/blueprint-reference) such as `blob:none` or `tree:none`, plus clone controls for `depth`, tags, submodules, and LFS. At enterprise scale, use partial clones to reduce snapshot-build cost on very large repos — then verify any test, codegen, migration, or release step that expects full history, tags, submodule contents, or LFS objects.
+
 ## Anti-patterns the cases imply
 
 - **Tool, not colleague.** The high-number deployments give Devin ownership (repos, surfaces, stages), not assignments — same lesson as Guides 1–5.
