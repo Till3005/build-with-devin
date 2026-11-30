@@ -12,7 +12,7 @@
 
 <sub>Curado por [@darega0mae](https://x.com/darega0mae) · Registro irmão: [built-with-devin](https://github.com/Till3005/built-with-devin) · [Melhore um guia](CONTRIBUTING.md) · [Ler no site](https://till3005.github.io/built-with-devin/guides/pt/index.html)</sub>
 
-<sub>**22** guias · **4** estágios · todo padrão derivado de uma implantação nomeada e documentada</sub>
+<sub>**23** guias · **4** estágios · todo padrão derivado de uma implantação nomeada e documentada</sub>
 
 <sub>[English](README.md) · [简体中文](README.zh.md) · [日本語](README.ja.md) · Português</sub>
 
@@ -50,6 +50,7 @@ flowchart LR
       G7["7 · Rollout corporativo"]
       G4 --> G20["20 · Dynamic Workflows"]
       G7 --> G21["21 · Security e OIDC"]
+      G4 --> G22["22 · API automation"]
     end
     subgraph S3["Estágio 3 · Campo"]
       G14["14 · Relatos de campo"]
@@ -100,6 +101,7 @@ flowchart LR
 | 7 | [Padrões de rollout corporativo](guides/pt/enterprise-playbook.md) | As seis formas de implantação por trás dos maiores resultados | Nubank, Gumroad, EBANX, Modal, Airbyte… | Intermediário |
 | 20 | [Dynamic Workflows](guides/pt/dynamic-workflows.md) | Orquestração multiagente determinística com handoffs estruturados e runs retomáveis | [Documentação de Dynamic Workflows](https://docs.devin.ai/work-with-devin/dynamic-workflows) | Avançado |
 | 21 | [Security Profiles e Cloud OIDC](guides/pt/security-profiles-cloud-oidc.md) | Envelopes de sessão de menor privilégio + autenticação cloud sem chaves longas | [Security Profiles](https://docs.devin.ai/product-guides/security-profiles) + [Cloud OIDC](https://docs.devin.ai/product-guides/oidc) | Avançado/admin |
+| 22 | [Automatizando o Devin pela API](guides/pt/api-automation.md) | Sessões, conhecimento e automations agendadas dirigidas por código via service users + REST v3 | [API reference](https://docs.devin.ai/api-reference/overview) + [@cognition-ai/sdk](https://docs.devin.ai/sdk) | Intermediário |
 
 ### Estágio 3 · Campo
 

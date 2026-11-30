@@ -82,6 +82,8 @@ replies as decisions and relay them.
 
 Jenny runs this **4×/day** and answers **with emoji**. The discipline: you never talk to the specialists — the orchestrator relays your decision and follows it to done.
 
+The product surface for this discipline is **Org Charts** (shipped Nov 25): one canvas over the whole fleet — each Bot's outcome, its progress, and what's waiting on you. It's the official answer to "which Bot produced this PR? which one needs me?" — the failure mode the 100 Days log hit on day one, before Org Charts existed. Use the canvas as the dashboard; keep the roll-up thread as the decision surface.
+
 ## Step 5 — Cadence = the org's heartbeat
 
 | Cadence | Who runs it |
@@ -136,4 +138,5 @@ Six days after switching: decisions made by Bots without her **12×'d**, repeate
 - [BotSpeak post](https://x.com/xujennyc/status/2123111543105868166) — inter-bot protocol and measured attention effects
 - [Bot marketplace](https://devin.ai/bots/templates) — SuperJennyStack community template + 18 official templates
 - [Bots docs](https://docs.devin.ai/work-with-devin/bots) — grants, memory, [access & security](https://docs.devin.ai/work-with-devin/bots/access-and-security)
+- [Org Charts launch](https://devincentral.com/news/editorial-cognition-launches-org-charts-canvas-for-unified-devin-bot-m) — the fleet canvas (Nov 25): outcomes, progress, and needs-you items in one view
 - Related: [Guide 5 — Reference-grounded swarm](bots-204-reference-grounded-swarm.md) for swarms that *write* rather than *operate*

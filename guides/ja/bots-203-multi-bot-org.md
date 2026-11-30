@@ -82,6 +82,8 @@ replies as decisions and relay them.
 
 Jenny はこれを **1 日 4 回**運用し、**絵文字で**答える。規律：スペシャリストとは直接話さない——オーケストレーターがあなたの決定を中継し、完了まで追う。
 
+この規律に対応するプロダクト面が **Org Charts**（11/25 リリース）：フリート全体を 1 枚のキャンバスで表示——各 Bot の成果・進捗・あなた待ちの項目。「この PR を出した Bot はどれ？誰が私を待っている？」への公式回答だ——100 Days ログが初日にぶつかった問題で、当時 Org Charts はまだ存在しなかった。キャンバスをダッシュボードに使い、意思決定はロールアップスレッドに残す。
+
 ## ステップ 5 — ケイデンス = 組織の心拍
 
 | ケイデンス | 実行者 |
@@ -136,4 +138,5 @@ Jenny はこれを **1 日 4 回**運用し、**絵文字で**答える。規律
 - [BotSpeak 記事](https://x.com/xujennyc/status/2123111543105868166) — Bot 間プロトコルと注意力効果の数値
 - [Bot マーケットプレイス](https://devin.ai/bots/templates) — SuperJennyStack コミュニティテンプレート + 公式テンプレート 18 種
 - [Bots ドキュメント](https://docs.devin.ai/work-with-devin/bots) — grants、メモリ、[アクセスとセキュリティ](https://docs.devin.ai/work-with-devin/bots/access-and-security)
+- [Org Charts ローンチ](https://devincentral.com/news/editorial-cognition-launches-org-charts-canvas-for-unified-devin-bot-m) — フリートキャンバス（11/25）：成果・進捗・要対応項目を 1 ビューに集約
 - 関連：[ガイド 5 — 参照基盤スウォーム](bots-204-reference-grounded-swarm.md) *運用*ではなく*執筆*するスウォーム向け

@@ -12,7 +12,7 @@
 
 <sub>Curated by [@darega0mae](https://x.com/darega0mae) · Sister registry: [built-with-devin](https://github.com/Till3005/built-with-devin) · [Improve a guide](CONTRIBUTING.md) · [Read on the site](https://till3005.github.io/built-with-devin/guides/)</sub>
 
-<sub>**22** guides · **4** stages · every pattern reverse-engineered from a named, documented deployment</sub>
+<sub>**23** guides · **4** stages · every pattern reverse-engineered from a named, documented deployment</sub>
 
 <sub>English · [简体中文](README.zh.md) · [日本語](README.ja.md) · [Português](README.pt.md)</sub>
 
@@ -58,6 +58,7 @@ flowchart LR
       G7["7 · Enterprise rollout"]
       G4 --> G20["20 · Dynamic Workflows"]
       G7 --> G21["21 · Security & OIDC"]
+      G4 --> G22["22 · API automation"]
     end
     subgraph S3["Stage 3 · Field wisdom"]
       G14["14 · Field reports"]
@@ -108,6 +109,7 @@ flowchart LR
 | 7 | [Enterprise rollout patterns](guides/enterprise-playbook.md) | The six deployment shapes behind the biggest customer results | Nubank, Gumroad, EBANX, Modal, Airbyte… | Intermediate |
 | 20 | [Dynamic Workflows](guides/dynamic-workflows.md) | Deterministic multi-agent orchestration with structured handoffs and resumable runs | [Dynamic Workflows docs](https://docs.devin.ai/work-with-devin/dynamic-workflows) | Advanced |
 | 21 | [Security Profiles & Cloud OIDC](guides/security-profiles-cloud-oidc.md) | Least-privilege session envelopes plus keyless cloud authentication | [Security Profiles](https://docs.devin.ai/product-guides/security-profiles) + [Cloud OIDC](https://docs.devin.ai/product-guides/oidc) | Advanced/admin |
+| 22 | [Automating Devin through the API](guides/api-automation.md) | Sessions, knowledge, and scheduled automations driven from code via service users + v3 REST | [API reference](https://docs.devin.ai/api-reference/overview) + [@cognition-ai/sdk](https://docs.devin.ai/sdk) | Intermediate |
 
 ### Stage 3 · Field wisdom
 
@@ -147,7 +149,6 @@ Curriculum gaps found by the steward and Source Scout — each needs a fix in al
 
 Open:
 
-- **Guide 4 (bots-203):** Cognition shipped the **Org Charts** canvas in Devin Bots (Nov 26) — one canvas over the whole fleet: outcomes/goals per Bot and what's waiting on you. The guide currently teaches the org-chart *design* pattern but not the product surface for managing it. Add a short section ×4 langs. ([coverage](https://devincentral.com/news/editorial-cognition-launches-org-charts-canvas-for-unified-devin-bot-m))
 - **Proposed new guide (pending approval/budget):** [Outposts + Modal GPU post-training](https://docs.devin.ai/tutorial-library/post-training-modal) (budget-gated).
 
 Resolved Nov 26: the initial 72h official-watchlist wave is complete in all 4 languages. Guide 6 covers automation `Run now` and Preflight secret dependency warnings; Guide 16 covers Offered vs Required plugins, session-scoped MCP approval, secret-bound API-key headers, and Automatic auth; Guides 19 and 11 cover stacked PR boundaries; Guides 1 and 9 cover personal vs Bot memory, Dreaming, automation exclusion, and admin controls. Guide 7 also carries the Outposts pointer.
@@ -155,6 +156,8 @@ Resolved Nov 26: the initial 72h official-watchlist wave is complete in all 4 la
 Resolved Nov 26: Dynamic Workflows and Security Profiles & Cloud OIDC added as Guides 20 and 21 in all 4 languages. They are official-source-backed; independent reproduction evidence is still pending and must not be overstated.
 
 Resolved Nov 26: Guide 17 now covers split panes, Cmd/Ctrl+K session search, Local Hands, and SWE-2.1; Guide 12 now covers CLI Local Hands and SWE-2.1 availability. Benchmark claims remain vendor-reported, not independent evidence.
+
+Resolved Nov 30: Guide 4 (bots-203) now covers the **Org Charts** canvas in Step 4 across all 4 languages — the fleet dashboard (outcomes, progress, needs-you) positioned next to the roll-up thread discipline.
 
 Resolved Nov 22: Access & Sharing launch (Nov 20 release) — user groups + per-session sharing + granular secrets + repo sync added to Guide 1's sharing section (4 langs).
 

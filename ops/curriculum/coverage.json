@@ -237,10 +237,12 @@
         "https://docs.devin.ai/api-reference/common-flows.md",
         "https://docs.devin.ai/api-reference/v3/sessions/post-organizations-sessions.md"
       ],
-      "guides": [],
-      "status": "gap",
+      "guides": [
+        "guides/api-automation.md"
+      ],
+      "status": "covered",
       "priority": "P0",
-      "notes": "No dedicated API guide. Important for operators who want repeatable fleet automation."
+      "notes": "Guide 22 covers service users, v3 sessions/messages/attachments/knowledge/automations, deprecated surfaces, and the SDK. Official-source-backed; independent reproduction evidence pending."
     },
     {
       "id": "migrations-at-scale",
@@ -323,10 +325,12 @@
         "https://learndevin.com/"
       ],
       "university": "Devin for Security",
-      "guides": [],
-      "status": "gap",
+      "guides": [
+        "guides/security-profiles-cloud-oidc.md"
+      ],
+      "status": "partial",
       "priority": "P0",
-      "notes": "Official role track is coming soon. Track docs and prepare a security operations guide when stable."
+      "notes": "Guide 21 covers security profiles and Cloud OIDC session envelopes. Audit trails, network controls, and secure-rollout patterns still lack a dedicated guide; the official role track is still coming soon."
     },
     {
       "id": "non-engineer-track",
@@ -355,6 +359,19 @@
       "status": "covered",
       "priority": "P2",
       "notes": "Useful role-expanding guide."
+    },
+    {
+      "id": "dynamic-workflows",
+      "area": "Design deterministic multi-agent orchestrations with structured handoffs and resumable runs",
+      "official_sources": [
+        "https://docs.devin.ai/work-with-devin/dynamic-workflows"
+      ],
+      "guides": [
+        "guides/dynamic-workflows.md"
+      ],
+      "status": "covered",
+      "priority": "P1",
+      "notes": "Guide 20 exists. Official-source-backed; independent reproduction evidence is still pending."
     },
     {
       "id": "field-reports",

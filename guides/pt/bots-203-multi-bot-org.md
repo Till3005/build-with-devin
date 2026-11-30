@@ -82,6 +82,8 @@ replies as decisions and relay them.
 
 Jenny roda isso **4×/dia** e responde **com emoji**. A disciplina: você nunca fala com os especialistas — o orquestrador retransmite sua decisão e a leva até o fim.
 
+A superfície de produto para essa disciplina é o **Org Charts** (lançado em 25/11): um canvas sobre toda a frota — o outcome de cada Bot, seu progresso e o que está esperando por você. É a resposta oficial para "qual Bot produziu este PR? qual precisa de mim?" — o modo de falha que o log do 100 Days atingiu no dia um, antes de o Org Charts existir. Use o canvas como dashboard; mantenha a thread roll-up como superfície de decisão.
+
 ## Passo 5 — Cadência = o batimento da org
 
 | Cadência | Quem roda |
@@ -136,4 +138,5 @@ Seis dias após a troca: decisões tomadas por Bots sem ela **12×**, pedidos re
 - [Post do BotSpeak](https://x.com/xujennyc/status/2123111543105868166) — protocolo inter-Bot e efeitos medidos de atenção
 - [Bot marketplace](https://devin.ai/bots/templates) — template comunitário SuperJennyStack + 18 templates oficiais
 - [Docs de Bots](https://docs.devin.ai/work-with-devin/bots) — grants, memória, [acesso e segurança](https://docs.devin.ai/work-with-devin/bots/access-and-security)
+- [Lançamento do Org Charts](https://devincentral.com/news/editorial-cognition-launches-org-charts-canvas-for-unified-devin-bot-m) — o canvas da frota (25/11): outcomes, progresso e itens que precisam de você em uma visão só
 - Relacionado: [Guia 5 — Enxame ancorado em referência](bots-204-reference-grounded-swarm.md) para enxames que *escrevem* em vez de *operar*

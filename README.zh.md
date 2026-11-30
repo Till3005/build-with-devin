@@ -12,7 +12,7 @@
 
 <sub>维护者 [@darega0mae](https://x.com/darega0mae) · 姊妹登记库：[built-with-devin](https://github.com/Till3005/built-with-devin) · [改进指南](CONTRIBUTING.md) · [站点阅读（目录/筛选/四语）](https://till3005.github.io/built-with-devin/guides/zh/index.html)</sub>
 
-<sub>**22** 篇指南 · **4** 个阶段 · 每个模式都逆向自实名、有据可查的部署</sub>
+<sub>**23** 篇指南 · **4** 个阶段 · 每个模式都逆向自实名、有据可查的部署</sub>
 
 <sub>[English](README.md) · 简体中文 · [日本語](README.ja.md) · [Português](README.pt.md)</sub>
 
@@ -50,6 +50,7 @@ flowchart LR
       G7["7 · 企业级铺开"]
       G4 --> G20["20 · Dynamic Workflows"]
       G7 --> G21["21 · Security 与 OIDC"]
+      G4 --> G22["22 · API 自动化"]
     end
     subgraph S3["三阶 · 田野"]
       G14["14 · 实战报告"]
@@ -100,6 +101,7 @@ flowchart LR
 | 7 | [企业级铺开模式](guides/zh/enterprise-playbook.md) | 最大客户结果背后的六种部署形态 | Nubank、Gumroad、EBANX、Modal、Airbyte…… | 进阶 |
 | 20 | [Dynamic Workflows](guides/zh/dynamic-workflows.md) | 确定性多 agent 编排：结构化交接、可恢复运行、成本可见 | [Dynamic Workflows 官方文档](https://docs.devin.ai/work-with-devin/dynamic-workflows) | 高级 |
 | 21 | [Security Profiles 与 Cloud OIDC](guides/zh/security-profiles-cloud-oidc.md) | 最小权限 session 边界 + 无长期密钥的云认证 | [Security Profiles](https://docs.devin.ai/product-guides/security-profiles) + [Cloud OIDC](https://docs.devin.ai/product-guides/oidc) | 高级/管理员 |
+| 22 | [用 API 自动化 Devin](guides/zh/api-automation.md) | 从代码驱动会话、知识与定时 automation：service user + v3 REST | [API reference](https://docs.devin.ai/api-reference/overview) + [@cognition-ai/sdk](https://docs.devin.ai/sdk) | 中级 |
 
 ### 三阶 · 田野
 

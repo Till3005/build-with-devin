@@ -82,6 +82,8 @@ replies as decisions and relay them.
 
 Jenny **每天 4 次**跑这个、**用 emoji** 回答。纪律：你从不直接和专家说话——编排者转达你的决定并跟进到完成。
 
+这条纪律对应的产品面是 **Org Charts**（11/25 上线）：覆盖整个舰队的一张画布——每个 Bot 的目标、进度、以及在等你的事项。它就是「哪个 Bot 提了这条 PR？哪个在等我？」的官方答案——100 Days 日志第一天就撞上这个问题，当时 Org Charts 还不存在。画布当仪表盘用，决策仍然走 roll-up 线程。
+
 ## 第 5 步 — 节奏 = 组织的心跳
 
 | 节奏 | 谁跑 |
@@ -138,4 +140,5 @@ Jenny **每天 4 次**跑这个、**用 emoji** 回答。纪律：你从不直�
 - [BotSpeak post](https://x.com/xujennyc/status/2123111543105868166)——Bot 间协议及注意力效果数据
 - [Bot marketplace](https://devin.ai/bots/templates) — SuperJennyStack 社区模板 + 18 个官方模板
 - [Bots docs](https://docs.devin.ai/work-with-devin/bots) — grants、memory、[access & security](https://docs.devin.ai/work-with-devin/bots/access-and-security)
+- [Org Charts 发布](https://devincentral.com/news/editorial-cognition-launches-org-charts-canvas-for-unified-devin-bot-m) — 舰队画布（11/25）：目标、进度、待办事项一屏收拢
 - 相关：[第 5 篇 — 参考基准锚定的 swarm](bots-204-reference-grounded-swarm.md)（*构建*而非*运营*的 swarm）
