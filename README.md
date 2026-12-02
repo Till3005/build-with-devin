@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This repository has been merged into [`Till3005/built-with-devin`](https://github.com/Till3005/built-with-devin).** New curriculum maintenance happens there: [`CURRICULUM.md`](https://github.com/Till3005/built-with-devin/blob/main/CURRICULUM.md) · [rendered guides](https://till3005.github.io/built-with-devin/guides/). This repository is retained only as a migration pointer and will be archived after the migration lands.
+
 <div align="center">
 
 <picture>

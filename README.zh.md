@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **本仓库已并入 [`Till3005/built-with-devin`](https://github.com/Till3005/built-with-devin)。** 后续教程维护都在那里进行：[`CURRICULUM.zh.md`](https://github.com/Till3005/built-with-devin/blob/main/CURRICULUM.zh.md) · [站点版指南](https://till3005.github.io/built-with-devin/guides/zh/)。本仓库仅保留为迁移提示，迁移完成后将归档。
+
 <div align="center">
 
 <picture>

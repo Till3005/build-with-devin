@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Este repositório foi incorporado a [`Till3005/built-with-devin`](https://github.com/Till3005/built-with-devin).** A manutenção do currículo passa a acontecer lá: [`CURRICULUM.pt.md`](https://github.com/Till3005/built-with-devin/blob/main/CURRICULUM.pt.md) · [guias publicados](https://till3005.github.io/built-with-devin/guides/pt/). Este repositório permanece apenas como aviso de migração e será arquivado após a conclusão.
+
 <div align="center">
 
 <picture>
