@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **このリポジトリは [`Till3005/built-with-devin`](https://github.com/Till3005/built-with-devin) に統合されました。** 今後のカリキュラム保守は移行先で行います：[`CURRICULUM.ja.md`](https://github.com/Till3005/built-with-devin/blob/main/CURRICULUM.ja.md) · [公開ガイド](https://till3005.github.io/built-with-devin/guides/ja/)。このリポジトリは移行案内用に残し、移行完了後にアーカイブします。
+
 <div align="center">
 
 <picture>
